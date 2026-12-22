@@ -263,7 +263,10 @@
       notFound = false;
       var incoming = room.state;
       var changed = !state || JSON.stringify(incoming) !== JSON.stringify(state);
-      if (incoming && incoming.updated) hostSkew = incoming.updated - Date.now();
+      if (changed && incoming && incoming.updated) {
+        var sk = incoming.updated - Date.now();
+        if (Math.abs(sk) < 15000) hostSkew = sk;
+      }
       state = incoming;
       if (changed) render(true);
       var inRoom = state.players && state.players.some(function (p) { return p.id === myId; });
