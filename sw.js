@@ -8,6 +8,9 @@ const SHELL = [
   './assets/cards.js',
   './games/whoami/index.html',
   './games/whoami/whoami.js',
+  './games/quiz/index.html',
+  './games/quiz/quiz.js',
+  './assets/quiz-data.js',
   './manifest.json'
 ];
 
