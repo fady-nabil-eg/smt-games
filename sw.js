@@ -11,6 +11,8 @@ const SHELL = [
   './games/quiz/index.html',
   './games/quiz/quiz.js',
   './assets/quiz-data.js',
+  './games/mafia/index.html',
+  './games/mafia/mafia.js',
   './manifest.json'
 ];
 
