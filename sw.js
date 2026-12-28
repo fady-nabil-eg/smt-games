@@ -1,5 +1,5 @@
 // SMT service worker — shell cache only; the game itself always needs the network.
-const CACHE = 'smt-v1';
+const CACHE = 'smt-v3';
 const SHELL = [
   './index.html',
   './assets/theme.css',
