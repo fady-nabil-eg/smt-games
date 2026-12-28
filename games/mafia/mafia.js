@@ -522,7 +522,7 @@
       body = '<div class="card col center" style="padding:18px;gap:4px"><div style="font-size:20px;font-weight:900">إنت خارج اللعبة</div>' +
         '<div class="small muted">إنت ' + roleName(p.role) + ' — خليك متابع بس.</div></div>';
     } else if (ph === 'reveal_roles' || ph === 'discussion') {
-      body = roleCard(p);
+      body = '';
     } else if (ph === 'vote') {
       var mineVote = state.votes[p.id];
       body = '<div class="col" style="gap:8px">' +
