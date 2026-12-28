@@ -76,16 +76,21 @@
   }
 
   /* ---------- host ---------- */
+  // One automatic retry: the first request on a cold page can lose the race with
+  // the service-worker install. If the first attempt actually landed, adopt it.
+  async function createRoomSafe(c, st) {
+    try { await SB.createRoom(c, st); return true; } catch (e) {}
+    try { var r = await SB.getRoom(c); if (r) return true; } catch (e) {}
+    await new Promise(function (res) { setTimeout(res, 800); });
+    try { await SB.createRoom(c, st); return true; } catch (e) {}
+    try { var r2 = await SB.getRoom(c); return !!r2; } catch (e) { return false; }
+  }
+
   async function createRoom() {
     if (!SB.ready) { toast('الإعدادات مش مظبوطة'); return; }
     var c = genCode();
     var st = newState();
-    try {
-      await SB.createRoom(c, st);
-    } catch (e) {
-      toast('مش قادر أفتح الغرفة');
-      return;
-    }
+    if (!(await createRoomSafe(c, st))) { toast('مش قادر أفتح الغرفة'); return; }
     code = c; role = 'host'; state = st; lastMoveId = 0; hostSkew = 0;
     LS.setItem('smt_host', c);
     history.replaceState(null, '', '?c=' + c + '&h=1');
